@@ -9,3 +9,4 @@
 - Cadastro com identidade visual do ateliê e textos em português.
 - Formulários de entrada e cadastro com destinos locais relativos.
 - Ícone, título e marca personalizados para o ateliê.
+- Guia técnico em PDF com arquitetura, fluxos e inventário dos arquivos.

@@ -18,6 +18,8 @@ Requer PHP 8.3 ou superior, Composer, Node.js 22 e npm. Consulte [instalação](
 
 ## Organização
 
+Consulte o [guia técnico em PDF](output/pdf/guia-tecnico.pdf) para uma leitura detalhada da arquitetura, dos fluxos e dos arquivos. A fonte editável está em [docs/guia-tecnico.md](docs/guia-tecnico.md).
+
 | Diretório | Conteúdo |
 | --- | --- |
 | `app/` | Modelos e controllers Laravel |

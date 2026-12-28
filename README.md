@@ -7,6 +7,7 @@ Aplicação local para organizar as movimentações financeiras de um artista qu
 - Laravel 13, React, TypeScript, Inertia, Tailwind e SQLite.
 - Modelos, relacionamentos e migrations do domínio.
 - Layout administrativo, navegação e páginas iniciais dos módulos.
+- Página de entrada em português com identidade visual do ateliê.
 - Testes de estrutura e integração, build e fluxo de testes no GitHub Actions.
 - Cadastros completos, cálculos e exportação ainda estão no roadmap.
 

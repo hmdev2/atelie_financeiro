@@ -22,6 +22,6 @@ if (-not (Test-Path -LiteralPath $env:DB_DATABASE)) { New-Item -ItemType File -P
 php artisan migrate
 ```
 
-Inicie com `./scripts/start-dev.ps1` e abra `http://127.0.0.1:8000`. O script usa o mesmo caminho de dados. A criação de uma conta de operador ainda requer a conclusão do fluxo de acesso previsto no roadmap.
+Inicie com `./scripts/start-dev.ps1` e abra `http://127.0.0.1:8000`. O script usa o mesmo caminho de dados. A página inicial direciona para a entrada da conta. Ainda não há credenciais de operador confirmadas para este ambiente.
 
 Para validar o projeto, execute `php artisan test`, `npm.cmd run build` e `npx.cmd tsc --noEmit`. O script é destinado ao desenvolvimento e requer PHP instalado.

@@ -4,7 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>Ateliê Financeiro</title>
+        <link rel="icon" type="image/svg+xml" href="/atelie-icon.svg">
 
         @routes
         @viteReactRefresh

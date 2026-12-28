@@ -1,0 +1,24 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia;
+use Tests\TestCase;
+
+class ModulePagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_module_pages_are_available_in_the_administrative_layout(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (['aquarelas' => 'Aquarelas', 'fine-art' => 'Fine Art e preços', 'vendas' => 'Vendas', 'doacoes' => 'Doações', 'despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
+            $this->actingAs($user)->get('/'.$path)->assertOk()->assertInertia(
+                fn (AssertableInertia $page) => $page->component('module')->where('title', $title)
+            );
+        }
+    }
+}

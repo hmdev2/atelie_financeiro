@@ -10,7 +10,14 @@ $env:DB_CONNECTION = 'sqlite'
 $env:DB_DATABASE = $databasePath
 Push-Location $projectRoot
 try {
-    php artisan serve --host=127.0.0.1 --port=8000
+    $router = (Resolve-Path 'vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php').Path
+    Push-Location 'public'
+    try {
+        # Keep PHP diagnostics in the terminal so they do not corrupt HTML or Inertia responses.
+        php -d display_errors=0 -d log_errors=1 -S 127.0.0.1:8000 $router
+    } finally {
+        Pop-Location
+    }
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } finally {
     Pop-Location

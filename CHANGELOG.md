@@ -6,3 +6,6 @@
 - Modelagem inicial e navegação administrativa.
 - Entrada com identidade visual em português.
 - Remoção da demonstração pública e retorno à entrada como página inicial.
+- Cadastro com identidade visual do ateliê e textos em português.
+- Formulários de entrada e cadastro com destinos locais relativos.
+- Ícone, título e marca personalizados para o ateliê.

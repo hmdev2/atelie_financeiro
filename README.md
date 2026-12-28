@@ -8,6 +8,7 @@ Aplicação local para organizar as movimentações financeiras de um artista qu
 - Modelos, relacionamentos e migrations do domínio.
 - Layout administrativo, navegação e páginas iniciais dos módulos.
 - Página de entrada em português com identidade visual do ateliê.
+- Cadastro e entrada integrados às rotas locais via Inertia.
 - Testes de estrutura e integração, build e fluxo de testes no GitHub Actions.
 - Cadastros completos, cálculos e exportação ainda estão no roadmap.
 

@@ -14,8 +14,11 @@ class ModulePagesTest extends TestCase
     public function test_module_pages_are_available_in_the_administrative_layout(): void
     {
         $user = User::factory()->create();
+        $this->actingAs($user)->get('/aquarelas')->assertOk()->assertInertia(
+            fn (AssertableInertia $page) => $page->component('artworks/index')->has('artworks.data')
+        );
 
-        foreach (['aquarelas' => 'Aquarelas', 'fine-art' => 'Fine Art e preços', 'vendas' => 'Vendas', 'doacoes' => 'Doações', 'despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
+        foreach (['fine-art' => 'Fine Art e preços', 'vendas' => 'Vendas', 'doacoes' => 'Doações', 'despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
             $this->actingAs($user)->get('/'.$path)->assertOk()->assertInertia(
                 fn (AssertableInertia $page) => $page->component('module')->where('title', $title)
             );

@@ -13,3 +13,7 @@ erDiagram
 ```
 
 As referências preservam registros históricos e impedem exclusões físicas de entidades referenciadas. A validação de tipos e da comercialização única será aplicada no fluxo de registro.
+
+## Extensão do MVP
+
+A extensão adiciona suggested_price_cents e archived_at a artworks, archived_at a product_variants e cancelled_at e paid_at a transactions. Consulte mvp-catalogo.md e tipos-do-dominio.md para os valores e regras.

@@ -10,3 +10,5 @@
 - Formulários de entrada e cadastro com destinos locais relativos.
 - Ícone, título e marca personalizados para o ateliê.
 - Guia técnico em PDF com arquitetura, fluxos e inventário dos arquivos.
+
+- Fundação do MVP com campos de catálogo, tipos e contratos compartilhados.

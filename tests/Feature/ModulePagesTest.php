@@ -18,7 +18,11 @@ class ModulePagesTest extends TestCase
             fn (AssertableInertia $page) => $page->component('artworks/index')->has('artworks.data')
         );
 
-        foreach (['fine-art' => 'Fine Art e preços', 'vendas' => 'Vendas', 'doacoes' => 'Doações', 'despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
+        $this->actingAs($user)->get('/fine-art')->assertOk()->assertInertia(
+            fn (AssertableInertia $page) => $page->component('variants/index')->has('variants.data')
+        );
+
+        foreach ([ 'vendas' => 'Vendas', 'doacoes' => 'Doações', 'despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
             $this->actingAs($user)->get('/'.$path)->assertOk()->assertInertia(
                 fn (AssertableInertia $page) => $page->component('module')->where('title', $title)
             );

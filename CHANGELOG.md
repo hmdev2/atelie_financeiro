@@ -12,3 +12,5 @@
 - Guia técnico em PDF com arquitetura, fluxos e inventário dos arquivos.
 
 - Fundação do MVP com campos de catálogo, tipos e contratos compartilhados.
+
+- Catálogo funcional de aquarelas e configurações Fine Art com arquivamento e preços.

@@ -26,7 +26,7 @@ class TransactionController extends Controller
     {
         $filters = $request->validate([
             'from' => ['nullable', 'date_format:Y-m-d'],
-            'to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:from'],
+            'to' => ['nullable', 'date_format:Y-m-d', ...($request->filled('from') ? ['after_or_equal:from'] : [])],
             'status' => ['nullable', 'in:active,cancelled,pending,paid'],
         ]);
         $type = $this->type($request)->value;

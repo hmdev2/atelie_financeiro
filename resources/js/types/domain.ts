@@ -50,3 +50,31 @@ export interface VariantForm {
     frame_type: string;
     price_cents: number | null;
 }
+
+export interface TransactionItem {
+    id: number;
+    artwork_id: number;
+    product_variant_id: number | null;
+    title_snapshot: string;
+    description_snapshot: string | null;
+    quantity: number;
+    unit_price_cents: number;
+    subtotal_cents: number;
+}
+
+export interface Transaction {
+    id: number;
+    type: TransactionType;
+    date: string;
+    customer_name: string | null;
+    recipient_name: string | null;
+    payment_method: string | null;
+    payment_status: PaymentStatus | null;
+    paid_at: string | null;
+    cancelled_at: string | null;
+    notes: string | null;
+    items?: TransactionItem[];
+    items_sum_subtotal_cents?: number | string | null;
+}
+
+export type CatalogArtwork = Pick<Artwork, 'id' | 'title' | 'type' | 'suggested_price_cents'>;

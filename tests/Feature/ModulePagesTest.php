@@ -22,7 +22,12 @@ class ModulePagesTest extends TestCase
             fn (AssertableInertia $page) => $page->component('variants/index')->has('variants.data')
         );
 
-        foreach ([ 'vendas' => 'Vendas', 'doacoes' => 'Doações', 'despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
+        foreach (['vendas', 'doacoes'] as $path) {
+            $this->actingAs($user)->get('/'.$path)->assertOk()->assertInertia(
+                fn (AssertableInertia $page) => $page->component('transactions/index')->has('transactions.data')
+            );
+        }
+        foreach (['despesas' => 'Despesas', 'relatorios' => 'Relatórios'] as $path => $title) {
             $this->actingAs($user)->get('/'.$path)->assertOk()->assertInertia(
                 fn (AssertableInertia $page) => $page->component('module')->where('title', $title)
             );

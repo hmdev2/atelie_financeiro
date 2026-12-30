@@ -26,6 +26,7 @@ class ArtworkRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'image.uploaded' => 'O PHP não conseguiu receber a imagem. Verifique o limite de upload do servidor e tente novamente.',
             'image.image' => 'Envie uma imagem válida.',
             'image.mimes' => 'Use uma imagem JPG, PNG ou WebP.',
             'image.max' => 'A imagem deve ter até 50 MB.',

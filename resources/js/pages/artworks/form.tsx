@@ -49,8 +49,18 @@ export default function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
                 <div className="grid gap-2">
                     <Label htmlFor="image">Imagem da aquarela</Label>
                     <Input id="image" type="file" accept="image/jpeg,image/png,image/webp"
-                        onChange={e => form.setData('image', e.target.files?.[0] ?? null)} />
-                    <p className="text-sm text-muted-foreground">JPG, PNG ou WebP, até 5 MB. Opcional.</p>
+                        onChange={e => {
+                            const file = e.target.files?.[0] ?? null;
+                            form.clearErrors('image');
+                            if (file && file.size > 50 * 1024 * 1024) {
+                                e.target.value = '';
+                                form.setData('image', null);
+                                form.setError('image', 'A imagem deve ter até 50 MB.');
+                                return;
+                            }
+                            form.setData('image', file);
+                        }} />
+                    <p className="text-sm text-muted-foreground">JPG, PNG ou WebP, até 50 MB. Opcional.</p>
                     <InputError message={form.errors.image} />
                     {(preview || artwork?.image_url) && <img src={preview || artwork?.image_url || ''} alt="Prévia da aquarela"
                         className="max-h-64 w-full rounded-md object-contain" />}
@@ -116,7 +126,7 @@ export default function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
                     </div>
                 }
                 <div className="flex gap-2">
-                    <Button disabled={form.processing}>Salvar</Button>
+                    <Button disabled={form.processing || Boolean(form.errors.image)}>Salvar</Button>
                     <Button variant="outline" asChild>
                         <Link href="/aquarelas">Voltar</Link>
                     </Button>

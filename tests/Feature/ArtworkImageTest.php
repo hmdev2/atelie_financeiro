@@ -46,6 +46,28 @@ class ArtworkImageTest extends TestCase
         $this->get(route('artworks.image', $artwork))->assertOk();
     }
 
+    public function test_images_larger_than_the_default_php_limit_can_be_saved(): void
+    {
+        Storage::fake('local');
+        $this->actingAs(User::factory()->create());
+        $image = UploadedFile::fake()->createWithContent('grande.png', base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='
+        ).str_repeat('x', 3 * 1024 * 1024));
+        $this->post('/aquarelas', [
+            'title' => 'Estudo grande', 'type' => 'reproduction', 'image' => $image,
+        ])->assertRedirect(route('artworks.index'));
+        Storage::disk('local')->assertExists(Artwork::firstOrFail()->image_path);
+    }
+
+    public function test_php_upload_failure_has_a_readable_message(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $image = new UploadedFile(__FILE__, 'obra.png', 'image/png', UPLOAD_ERR_INI_SIZE, true);
+        $this->post('/aquarelas', [
+            'title' => 'Estudo', 'type' => 'reproduction', 'image' => $image,
+        ])->assertSessionHasErrors(['image' => 'O PHP não conseguiu receber a imagem. Verifique o limite de upload do servidor e tente novamente.']);
+    }
+
     public function test_image_is_optional_and_non_images_are_rejected(): void
     {
         Storage::fake('local');

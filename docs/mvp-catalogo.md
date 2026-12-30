@@ -23,8 +23,15 @@ Execute as migrations no banco local escolhido após realizar backup. A restriç
 
 ## Imagens de aquarelas
 
-O cadastro e a edição aceitam uma imagem opcional JPG, PNG ou WebP de até 5 MB. A prévia aparece no formulário. A listagem recorta a miniatura em um quadrado de 64 × 64 pixels. Clique nela para abrir a imagem inteira e use Fechar ou Escape para retornar.
+O cadastro e a edição aceitam uma imagem opcional JPG, PNG ou WebP de até 50 MB. A prévia aparece no formulário. A listagem recorta a miniatura em um quadrado de 64 × 64 pixels. Clique nela para abrir a imagem inteira e use Fechar ou Escape para retornar.
 
 As imagens ficam no disco local privado em `storage/app/private/artworks` na configuração padrão. A aplicação entrega as imagens pela rota autenticada `artworks.image`. Substituir uma imagem remove o arquivo anterior após salvar a nova referência. Arquivar a obra mantém a imagem disponível na consulta de arquivadas.
 
 Após atualizar o código, execute `php artisan migrate` para adicionar a coluna opcional. Inclua o diretório de imagens no backup junto ao banco SQLite.
+
+### Limites no ambiente local
+
+No Windows, inicie a aplicação com ./scripts/start-dev.ps1. O script configura o PHP do servidor local com upload_max_filesize=50M e post_max_size=55M. O comando php artisan serve sozinho pode usar os limites menores do php.ini instalado.
+
+Se o servidor já estiver em execução, encerre-o com Ctrl+C e inicie pelo script para aplicar os limites. Em outros servidores, configure os limites equivalentes no PHP e no servidor HTTP. O formulário informa quando o arquivo ultrapassa 50 MB.
+Se o banco em uso estiver em outro caminho, preserve-o ao iniciar o script com ./scripts/start-dev.ps1 -DatabasePath 'D:\dev\atelie_financeiro\database\database.sqlite'. Sem esse parâmetro, o script utiliza o banco de desenvolvimento em LocalAppData.

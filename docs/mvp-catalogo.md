@@ -31,7 +31,9 @@ Após atualizar o código, execute `php artisan migrate` para adicionar a coluna
 
 ### Limites no ambiente local
 
-No Windows, inicie a aplicação com ./scripts/start-dev.ps1. O script configura o PHP do servidor local com upload_max_filesize=50M e post_max_size=55M. O comando php artisan serve sozinho pode usar os limites menores do php.ini instalado.
+No Windows, inicie a aplicação com ./scripts/start-dev.ps1. O script configura o PHP do servidor local com upload_max_filesize=50M, post_max_size=55M e a pasta temporária storage/framework/uploads. O comando php artisan serve sozinho pode usar os limites menores do php.ini instalado.
 
 Se o servidor já estiver em execução, encerre-o com Ctrl+C e inicie pelo script para aplicar os limites. Em outros servidores, configure os limites equivalentes no PHP e no servidor HTTP. O formulário informa quando o arquivo ultrapassa 50 MB.
 Se o banco em uso estiver em outro caminho, preserve-o ao iniciar o script com ./scripts/start-dev.ps1 -DatabasePath 'D:\dev\atelie_financeiro\database\database.sqlite'. Sem esse parâmetro, o script utiliza o banco de desenvolvimento em LocalAppData.
+
+Quando o PHP rejeita um arquivo, o formulário informa a causa disponível. O código de erro do PHP e os limites efetivos são registrados em storage/logs/laravel.log, sem o nome do arquivo.

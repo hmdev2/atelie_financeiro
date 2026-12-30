@@ -65,7 +65,7 @@ class ArtworkImageTest extends TestCase
         $image = new UploadedFile(__FILE__, 'obra.png', 'image/png', UPLOAD_ERR_INI_SIZE, true);
         $this->post('/aquarelas', [
             'title' => 'Estudo', 'type' => 'reproduction', 'image' => $image,
-        ])->assertSessionHasErrors(['image' => 'O PHP não conseguiu receber a imagem. Verifique o limite de upload do servidor e tente novamente.']);
+        ])->assertSessionHasErrors(['image' => 'A imagem excede o limite de upload do PHP. Reinicie o servidor pelo script de desenvolvimento.']);
     }
 
     public function test_image_is_optional_and_non_images_are_rejected(): void

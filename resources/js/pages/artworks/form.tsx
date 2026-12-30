@@ -1,4 +1,5 @@
 import AppLayout from '@/layouts/app-layout';
+import { ArtworkImage } from '@/components/artwork-image';
 import { MoneyInput } from '@/components/money-input';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -62,8 +63,8 @@ export default function ArtworkForm({ artwork }: { artwork: Artwork | null }) {
                         }} />
                     <p className="text-sm text-muted-foreground">JPG, PNG ou WebP, até 50 MB. Opcional.</p>
                     <InputError message={form.errors.image} />
-                    {(preview || artwork?.image_url) && <img src={preview || artwork?.image_url || ''} alt="Prévia da aquarela"
-                        className="max-h-64 w-full rounded-md object-contain" />}
+                    <ArtworkImage src={preview || artwork?.image_url || null} alt="Prévia da aquarela"
+                        className="max-h-64 w-full rounded-md object-contain" />
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="title">Título</Label>

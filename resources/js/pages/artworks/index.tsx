@@ -1,4 +1,5 @@
 import AppLayout from '@/layouts/app-layout';
+import { ArtworkImage } from '@/components/artwork-image';
 import { CatalogFeedback } from '@/components/catalog-feedback';
 import { CatalogPagination } from '@/components/catalog-pagination';
 import { formatMoney } from '@/components/money-input';
@@ -33,9 +34,9 @@ export default function ArtworkIndex({ artworks, search, archived }: { artworks:
                             ? <button type="button" aria-label={'Ampliar imagem de ' + artwork.title}
                                 onClick={() => { setSelected(artwork); dialog.current?.showModal(); }}
                                 className="block h-16 w-16 overflow-hidden rounded-md border">
-                                <img src={artwork.image_url} alt="" className="h-full w-full object-cover" />
+                                <ArtworkImage src={artwork.image_url} alt="" className="h-full w-full object-cover" />
                             </button>
-                            : <span className="flex h-16 w-16 items-center justify-center rounded-md bg-muted text-xs text-muted-foreground">Sem imagem</span>}
+                            : <div className="w-16 text-center"><ArtworkImage src={null} alt="" className="h-16 w-16 rounded-md border object-cover" /><span className="text-xs text-muted-foreground">Sem imagem</span></div>}
                         </td>
                         <td className="p-3 font-medium">{artwork.title}</td><td className="p-3">{artwork.type === 'original' ? 'Original' : 'Reprodução'}</td>
                         <td className="p-3">{formatMoney(artwork.suggested_price_cents)}</td>
@@ -53,7 +54,7 @@ export default function ArtworkIndex({ artworks, search, archived }: { artworks:
                         <h2 className="font-semibold">{selected.title}</h2>
                         <Button type="button" variant="outline" onClick={() => dialog.current?.close()}>Fechar</Button>
                     </div>
-                    <img src={selected.image_url ?? ''} alt={selected.title}
+                    <ArtworkImage src={selected.image_url} alt={selected.title}
                         className="max-h-[75vh] max-w-[80vw] object-contain" />
                 </div>}
             </dialog>

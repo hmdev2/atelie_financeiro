@@ -25,3 +25,5 @@ php artisan migrate
 Inicie com `./scripts/start-dev.ps1` e abra `http://127.0.0.1:8000`. O script usa o mesmo caminho de dados. A página inicial direciona para a entrada da conta. Ainda não há credenciais de operador confirmadas para este ambiente.
 
 Para validar o projeto, execute `php artisan test`, `npm.cmd run build` e `npx.cmd tsc --noEmit`. O script é destinado ao desenvolvimento e requer PHP instalado.
+
+Consulte [Execução local e hospedagem](execucao-e-hospedagem.md) para entender o script e a implantação.

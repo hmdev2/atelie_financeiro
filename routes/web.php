@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArtworkController;
 use App\Http\Controllers\ArtworkImageController;
 use App\Http\Controllers\VariantController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -24,9 +25,16 @@ Route::middleware(['auth'])->group(function () {
     Route::put('fine-art/{variant}', [VariantController::class, 'update'])->name('variants.update');
     Route::patch('fine-art/{variant}/arquivar', [VariantController::class, 'archive'])->name('variants.archive');
 
+    foreach (['vendas' => 'sales', 'doacoes' => 'donations'] as $path => $name) {
+        Route::get($path, [TransactionController::class, 'index'])->name($name.'.index');
+        Route::get($path.'/criar', [TransactionController::class, 'create'])->name($name.'.create');
+        Route::post($path, [TransactionController::class, 'store'])->name($name.'.store');
+    }
+    Route::get('movimentacoes/{transaction}', [TransactionController::class, 'show'])->name('transactions.show');
+    Route::patch('movimentacoes/{transaction}/pagar', [TransactionController::class, 'pay'])->name('transactions.pay');
+    Route::patch('movimentacoes/{transaction}/cancelar', [TransactionController::class, 'cancel'])->name('transactions.cancel');
+
     foreach ([
-        'vendas' => 'Vendas',
-        'doacoes' => 'Doações',
         'despesas' => 'Despesas',
         'relatorios' => 'Relatórios',
     ] as $slug => $title) {

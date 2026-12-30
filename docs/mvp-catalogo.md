@@ -20,3 +20,11 @@ A exclusão física e a reativação não fazem parte destas etapas. Se uma obra
 ## Atualização do banco
 
 Execute as migrations no banco local escolhido após realizar backup. A restrição de combinação única interrompe a migration se já houver duplicatas. Revise esses registros antes de prosseguir. A migration não elimina dados automaticamente.
+
+## Imagens de aquarelas
+
+O cadastro e a edição aceitam uma imagem opcional JPG, PNG ou WebP de até 5 MB. A prévia aparece no formulário. A listagem recorta a miniatura em um quadrado de 64 × 64 pixels. Clique nela para abrir a imagem inteira e use Fechar ou Escape para retornar.
+
+As imagens ficam no disco local privado em `storage/app/private/artworks` na configuração padrão. A aplicação entrega as imagens pela rota autenticada `artworks.image`. Substituir uma imagem remove o arquivo anterior após salvar a nova referência. Arquivar a obra mantém a imagem disponível na consulta de arquivadas.
+
+Após atualizar o código, execute `php artisan migrate` para adicionar a coluna opcional. Inclua o diretório de imagens no backup junto ao banco SQLite.

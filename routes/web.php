@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArtworkController;
+use App\Http\Controllers\ArtworkImageController;
 use App\Http\Controllers\VariantController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -13,6 +14,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('aquarelas', [ArtworkController::class, 'index'])->name('artworks.index');
     Route::get('aquarelas/criar', [ArtworkController::class, 'create'])->name('artworks.create');
     Route::post('aquarelas', [ArtworkController::class, 'store'])->name('artworks.store');
+    Route::get('aquarelas/{artwork}/imagem', [ArtworkImageController::class, 'show'])->name('artworks.image');
     Route::get('aquarelas/{artwork}/editar', [ArtworkController::class, 'edit'])->name('artworks.edit');
     Route::put('aquarelas/{artwork}', [ArtworkController::class, 'update'])->name('artworks.update');
     Route::patch('aquarelas/{artwork}/arquivar', [ArtworkController::class, 'archive'])->name('artworks.archive');

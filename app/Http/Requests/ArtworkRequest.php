@@ -11,6 +11,7 @@ class ArtworkRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'type' => ['required', Rule::enum(ArtworkType::class)],
@@ -25,6 +26,9 @@ class ArtworkRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'image.image' => 'Envie uma imagem válida.',
+            'image.mimes' => 'Use uma imagem JPG, PNG ou WebP.',
+            'image.max' => 'A imagem deve ter até 5 MB.',
             'title.required' => 'Informe o título da aquarela.',
             'type.required' => 'Selecione o tipo de aquarela.',
             'suggested_price_cents.required_if' => 'Informe o preço sugerido do original.',

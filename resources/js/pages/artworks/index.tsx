@@ -36,7 +36,7 @@ export default function ArtworkIndex({ artworks, search, archived }: { artworks:
                                 className="block h-16 w-16 overflow-hidden rounded-md border">
                                 <ArtworkImage src={artwork.image_url} alt="" className="h-full w-full object-cover" />
                             </button>
-                            : <div className="w-16 text-center"><ArtworkImage src={null} alt="" className="h-16 w-16 rounded-md border object-cover" /><span className="text-xs text-muted-foreground">Sem imagem</span></div>}
+                            : <div className="w-16 text-center"><ArtworkImage src={null} alt="" className="h-16 w-16 rounded-md border object-cover" /></div>}
                         </td>
                         <td className="p-3 font-medium">{artwork.title}</td><td className="p-3">{artwork.type === 'original' ? 'Original' : 'Reprodução'}</td>
                         <td className="p-3">{formatMoney(artwork.suggested_price_cents)}</td>

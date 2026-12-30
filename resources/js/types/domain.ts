@@ -10,6 +10,7 @@ export interface Artwork {
     dimensions: string | null;
     status: string;
     suggested_price_cents: number | null;
+    image_url: string | null;
     archived_at: string | null;
 }
 

@@ -17,3 +17,7 @@ As referências preservam registros históricos e impedem exclusões físicas de
 ## Extensão do MVP
 
 A extensão adiciona suggested_price_cents e archived_at a artworks, archived_at a product_variants e cancelled_at e paid_at a transactions. Consulte mvp-catalogo.md e tipos-do-dominio.md para os valores e regras.
+
+## Consultas de movimentações
+
+A migration de índices acelera filtros por tipo, cancelamento e data e a consulta de itens por obra e movimentação. A disponibilidade de originais será derivada das movimentações não canceladas.
